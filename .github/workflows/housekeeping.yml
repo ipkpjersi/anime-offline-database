@@ -20,13 +20,24 @@ jobs:
           retain_days: 30
           keep_minimum_runs: 1
 
+      # Picks the 6th newest weekly release, so the newest 5 keep their assets. Only dated tags (YYYY-WW) count,
+      # sorted by name, which is chronological for zero-padded weeks. 'latest' is excluded, as it is moved on
+      # every release and would otherwise tie with the newest weekly tag. With 5 or fewer weekly releases
+      # nothing is selected and the delete step is skipped, so a young repository never loses the assets of its
+      # only releases.
       - id: fetch-latest-release
-        name: Fetch latest release tag
+        name: Fetch outdated release tag
         run: |
-          version=$(git tag --sort=creatordate | tail -6 | head -1)
+          tags=$(git tag --list '[0-9][0-9][0-9][0-9]-[0-9][0-9]' --sort=refname)
+          count=$(printf '%s\n' "$tags" | grep -c . || true)
+          version=""
+          if [ "$count" -gt 5 ]; then
+            version=$(printf '%s\n' "$tags" | tail -n 6 | head -n 1)
+          fi
           echo "PREVIOUS_VERSION=$version" >> $GITHUB_OUTPUT
 
       - name: Delete outdated release assets
+        if: steps.fetch-latest-release.outputs.PREVIOUS_VERSION != ''
         uses: mknejp/delete-release-assets@v1
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
