@@ -13,7 +13,7 @@ endif
 
 export GH_TOKEN := $(GITHUB_TOKEN)
 
-weekly: check-requirements check-schema git-auth create-weekly-update clean
+weekly: check-requirements check-schema git-auth release-notes create-weekly-update clean
 
 delta: check-requirements git-auth create-delta-update clean
 
@@ -77,6 +77,29 @@ git-auth:
 	echo "https://$(GITHUB_USERNAME):$(GITHUB_TOKEN)@github.com/${GITHUB_USERNAME}/anime-offline-database.git" > ~/.git-credentials && \
 	git config --local credential.helper store && \
 	echo "Credentials cached for the session." || $(MAKE) clean
+
+# Generates release-notes.md from week.release and the statistics in README.md, unless it already has content.
+# A hand-written release-notes.md is used as is, so a special release can still carry its own notes. The clean
+# target empties the file after every run, so the next weekly update generates fresh notes again.
+release-notes:
+	@set -euo pipefail; \
+	if [ -s release-notes.md ]; then \
+		echo "Using the existing release-notes.md."; \
+	else \
+		echo "Generating release-notes.md for $(TAG_NAME)."; \
+		ENTRIES="$$(sed -n 's/^The dataset consists of \*\*\([0-9]*\)\*\* entries.*/\1/p' README.md)"; \
+		if [ -z "$$ENTRIES" ]; then \
+			echo "Could not read the number of entries from README.md."; \
+			exit 1; \
+		fi; \
+		printf '%s\n' \
+			"Weekly update of the anime-offline-database dataset for week $(TAG_NAME)." \
+			"" \
+			"The dataset consists of $$ENTRIES entries." \
+			"" \
+			'Contains the full dataset (`anime-offline-database.jsonl` / `-minified.json` and their `.zst` variants) and the dead-entries files for anidb, anilist, animenewsnetwork, kitsu and myanimelist.' \
+			> release-notes.md; \
+	fi
 
 create-weekly-update:
 	@echo "Creating a weekly update."
