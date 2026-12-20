@@ -33,7 +33,7 @@
         "repository": {
             "description": "URL of this github repository which is the source of the dataset.",
             "type": "string",
-            "const": "https://github.com/manami-project/anime-offline-database"
+            "const": "https://github.com/ipkpjersi/anime-offline-database"
         },
         "lastUpdate": {
             "description": "The date on which the file was updated in the format: YYYY-MM-DD.",
