@@ -16,7 +16,7 @@ The purpose of this repository is to create a dataset containing anime metadata 
 ## Statistics
 Update **week 51 [2026]**
 
-The dataset consists of **41776** entries _(95% reviewed)_ composed of:
+The dataset consists of **41902** entries _(96% reviewed)_ composed of:
 
 | Number of entries | Metadata provider |
 |-------------------|-------------------|
