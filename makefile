@@ -15,7 +15,7 @@ export GH_TOKEN := $(GITHUB_TOKEN)
 
 weekly: check-requirements check-schema git-auth release-notes create-weekly-update clean
 
-delta: check-requirements git-auth create-delta-update clean
+delta: check-requirements git-auth delta-report create-delta-update clean
 
 init-or-reset: git-auth
 	@echo "Initializing or resetting anime-offline-database repo..."
@@ -45,7 +45,7 @@ check-requirements:
 	@set -euo pipefail; \
 	echo "" && \
 	echo "Checking requirements." && \
-	for tool in make bash set echo rm jsonschema gh git; do \
+	for tool in make bash set echo rm jsonschema gh git curl zstd python3; do \
 		command -v $$tool >/dev/null 2>&1 || \
 		{ echo "✘ not found: $$tool"; exit 1; }; \
 		echo "✔ found: $$tool"; \
@@ -153,11 +153,22 @@ create-weekly-update:
 
 	@echo "Done."
 
+# Compares the published files of the latest release with the new ones and adds a report to the deltas directory.
+# Has to run before the upload, because that replaces the published files.
+delta-report:
+	@echo "Creating the delta report."
+
+	@set -euo pipefail; \
+	curl -fsSL --retry 3 "https://github.com/${GITHUB_USERNAME}/anime-offline-database/releases/download/latest/anime-offline-database-minified.json.zst" | \
+	zstd -dcq | \
+	python3 scripts/delta-report.py - anime-offline-database-minified.json deltas "${TAG_NAME}" || \
+	{ $(MAKE) clean; echo "Could not create the delta report, nothing has been published."; exit 1; }
+
 create-delta-update:
 	@echo "Creating delta update."
 
 	@set -euo pipefail; \
-	git add README.md && \
+	git add README.md deltas && \
 	git commit -m "Delta Update" && \
 	git push && \
 	git tag -f latest && \

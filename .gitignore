@@ -33,3 +33,12 @@ schemas/*
 pics/*
 !pics/no_pic.png
 !pics/no_pic_thumbnail.png
+
+!deltas/
+deltas/*
+!deltas/README.md
+!deltas/*-delta-report.txt.gz
+
+!scripts/
+scripts/*
+!scripts/delta-report.py
