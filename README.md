@@ -1,4 +1,4 @@
-[![License: ODbL-1.0](https://img.shields.io/badge/license-ODbL--1.0-orange)](https://github.com/ipkpjersi/anime-offline-database/blob/2026-27/LICENSE)
+[![License: ODbL-1.0](https://img.shields.io/badge/license-ODbL--1.0-orange)](https://github.com/ipkpjersi/anime-offline-database/blob/2026-51/LICENSE)
 
 # anime-offline-database
 The purpose of this repository is to create a dataset containing anime metadata aggregated by different anime metadata providers (such as myanimelist.net, anidb.net, kitsu.app and more) and allow cross-references between those metadata providers. This dataset is supposed to be used by and created for manami.
@@ -14,22 +14,22 @@ The purpose of this repository is to create a dataset containing anime metadata 
 > which contain the files for that specific week.
 
 ## Statistics
-Update **week 27 [2026]**
+Update **week 51 [2026]**
 
-The dataset consists of **41537** entries _(65% reviewed)_ composed of:
+The dataset consists of **42436** entries _(93% reviewed)_ composed of:
 
 | Number of entries | Metadata provider |
 |-------------------|-------------------|
-| 30570 | [myanimelist.net](https://myanimelist.net) |
-| 26674 | [anime-planet.com](https://anime-planet.com) |
-| 22139 | [kitsu.app](https://kitsu.app) |
-| 21105 | [anisearch.com](https://anisearch.com) |
-| 20691 | [anilist.co](https://anilist.co) |
-| 14517 | [anidb.net](https://anidb.net) |
-| 14494 | [simkl.com](https://simkl.com) |
-| 14494 | [animecountdown.com](https://animecountdown.com) |
-| 12619 | [animenewsnetwork.com](https://animenewsnetwork.com) |
-| 12278 | [livechart.me](https://livechart.me) |
+| 31198 | [myanimelist.net](https://myanimelist.net) |
+| 27015 | [anime-planet.com](https://anime-planet.com) |
+| 22566 | [kitsu.app](https://kitsu.app) |
+| 21498 | [anisearch.com](https://anisearch.com) |
+| 21014 | [anilist.co](https://anilist.co) |
+| 14822 | [anidb.net](https://anidb.net) |
+| 14182 | [simkl.com](https://simkl.com) |
+| 14182 | [animecountdown.com](https://animecountdown.com) |
+| 12904 | [animenewsnetwork.com](https://animenewsnetwork.com) |
+| 12391 | [livechart.me](https://livechart.me) |
 
 
 ## Files
