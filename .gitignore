@@ -37,7 +37,8 @@ pics/*
 !deltas/
 deltas/*
 !deltas/README.md
-!deltas/*-delta-report.txt.gz
+!deltas/*-delta-updates.txt.gz
+!deltas/*-delta-full.txt.gz
 
 !scripts/
 scripts/*

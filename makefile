@@ -3,6 +3,9 @@ TAG_NAME := $(shell cat week.release)
 YEAR     := $(shell echo $(TAG_NAME) | cut -d'-' -f1)
 WEEK     := $(shell echo $(TAG_NAME) | cut -d'-' -f2)
 
+# Directory with the logs of the auto-merge and of manual reviews, see the delta-report target.
+REVIEW_LOGS ?= $(HOME)/modb-run/auto-merge-logs
+
 ifndef GITHUB_USERNAME
 	GITHUB_USERNAME := $(shell test -f ~/.github_username && cat ~/.github_username || (read -p "GitHub Username: " username && echo $$username > ~/.github_username && echo $$username))
 endif
@@ -153,16 +156,17 @@ create-weekly-update:
 
 	@echo "Done."
 
-# Compares the published files of the latest release with the new ones and adds a report to the deltas directory.
+# Compares the published files of the latest release with the new ones and adds two logs to the deltas directory:
+# the changes (delta-updates), and the changes with the complete merge and review logs (delta-full).
 # Has to run before the upload, because that replaces the published files.
 delta-report:
-	@echo "Creating the delta report."
+	@echo "Creating the delta logs."
 
 	@set -euo pipefail; \
 	curl -fsSL --retry 3 "https://github.com/${GITHUB_USERNAME}/anime-offline-database/releases/download/latest/anime-offline-database-minified.json.zst" | \
 	zstd -dcq | \
-	python3 scripts/delta-report.py - anime-offline-database-minified.json deltas "${TAG_NAME}" || \
-	{ $(MAKE) clean; echo "Could not create the delta report, nothing has been published."; exit 1; }
+	python3 scripts/delta-report.py - anime-offline-database-minified.json deltas "${TAG_NAME}" "${REVIEW_LOGS}" || \
+	{ $(MAKE) clean; echo "Could not create the delta logs, nothing has been published."; exit 1; }
 
 create-delta-update:
 	@echo "Creating delta update."
